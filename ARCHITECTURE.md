@@ -1,0 +1,9 @@
+# Architecture
+
+React renders the workspace and uses TanStack Query to cache server responses by dataset ID. Tauri owns native dialogs, desktop menus and the backend child process. The renderer invokes a scoped JSON bridge to Rust. Rust accepts only declared workspace routes and forwards them to a fixed loopback address with a random per-process token. The token stays in the desktop host and backend. The Python server binds its socket before announcing its port; Rust checks authenticated health before reporting readiness. A private stdin pipe acts as the lifetime signal. EOF requests graceful shutdown, with a bounded wait and forced termination on desktop exit.
+
+FastAPI handles validation, authentication and a single error envelope. The dataset layer validates imports, infers column types and manages one immutable frame in memory. A new import replaces the active dataset after successful parsing. Closing releases its cached summaries. Thread-pool endpoints keep the HTTP loop responsive. Analyses are transport-independent and versioned by immutable dataset ID. Per-column detail, distributions and category filters are computed on demand. CSV reads are bounded by file size, row, column and cell limits. Explorer queries are paginated, and only a window of each page is rendered.
+
+The browser development server proxies to a separate authenticated loopback process for automated UI testing and web-only development. Its uploads are size bounded and never become native recent-file entries. Production Tauri uses a PyInstaller sidecar so the packaged app carries its own Python runtime.
+
+The MIT-licensed CLI Dataset Inspector informed the missing-value and IQR conventions. Studio implements its own import and query layers for strict previews, native paths and bounded interactive requests. See [CLI Dataset Inspector](https://github.com/KishlakEnjoyer/cli-dataset-inspector) and [Tauri sidecars](https://v2.tauri.app/develop/sidecar/).

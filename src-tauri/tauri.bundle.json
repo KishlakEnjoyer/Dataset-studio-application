@@ -1,0 +1,4 @@
+{
+  "build": { "beforeBuildCommand": "node scripts/package-backend.mjs && npm run build" },
+  "bundle": { "externalBin": ["binaries/dataset-studio-backend"] }
+}

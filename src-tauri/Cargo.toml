@@ -1,0 +1,23 @@
+[package]
+name = "dataset-studio"
+version = "0.1.0"
+description = "Local desktop workspace for tabular data"
+edition = "2021"
+license = "MIT"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-opener = "2"
+getrandom = "0.3"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["serde"] }
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]

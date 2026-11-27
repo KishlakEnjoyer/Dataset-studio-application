@@ -1,0 +1,4 @@
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+frontend/src/services/generated.ts

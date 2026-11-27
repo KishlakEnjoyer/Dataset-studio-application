@@ -1,0 +1,29 @@
+{
+  "name": "dataset-studio",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "node scripts/tauri.mjs dev",
+    "dev:web": "node scripts/dev-web.mjs",
+    "dev:frontend": "npm run dev --workspace frontend",
+    "schema": "node scripts/schema.mjs",
+    "build": "npm run build --workspace frontend",
+    "check:types": "npm run check:types --workspace frontend",
+    "lint": "npm run lint --workspace frontend",
+    "format": "prettier --write frontend scripts/*.mjs",
+    "test": "npm test --workspace frontend",
+    "test:e2e": "npm run test:e2e --workspace frontend",
+    "build:desktop": "node scripts/tauri.mjs build --config src-tauri/tauri.bundle.json"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.9.0",
+    "openapi-typescript": "^7.10.1",
+    "prettier": "^3.8.0"
+  }
+}
